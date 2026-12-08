@@ -1,0 +1,16 @@
+{
+  "name": "valiify",
+  "description": "Valiify's Claude plugins",
+  "owner": {
+    "name": "BubbaCoop"
+  },
+  "plugins": [
+    {
+      "name": "valiify-design-system",
+      "source": "./",
+      "description": "Design, build and review Valiify UI with the Valiify Figma libraries and methodology",
+      "version": "1.0.0",
+      "skills": ["./valiify-design-system"]
+    }
+  ]
+}
