@@ -1,0 +1,7 @@
+{
+    "name": "valiify-design-system",
+    "description": "Designs, builds and reviews Valiify UI the way the team has established it, using the real Valiify Dashboard Component Library and Short App library in Figma (by component and variable key), the dashboard design methodology, approved reference frames, and an audit that proves the result uses the library. Use this whenever anyone at Valiify designs, mocks up, prototypes, builds in Figma, extends, reviews or audits any Valiify screen or flow, including the reviewer dashboard (Application, Findings panel, KYC, Documents, Rules, Activity, application list, reports and dashboards, forms and settings, eSign or document requests), applicant screens (short app, member portal, signing), dialogs, menus, states, handoff prototypes, or dev tickets for them, even if they only say \"Valiify\", \"the dashboard\", \"a new page\", \"add a state\" or share a Figma link.",
+    "author": {
+        "name": "Valiify"
+    }
+}
