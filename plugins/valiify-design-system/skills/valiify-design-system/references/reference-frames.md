@@ -102,6 +102,10 @@ If what you are designing has no close reference here, it is a new surface: say 
 - [Activity / Hour zoom, event selected](https://www.figma.com/design/FdcEV83HPv44bzLPAQU1hR/Valiify-Dashboard-Component-Library?node-id=2155-55901) `2155:55901`
 
 
+## Applications list
+
+Not in Figma yet. The behaviour reference is the prototype (approved Dec 7 2026): https://claude.ai/artifact/1d676LrpSCRegkEXZsaAvj. The library's older Application List frame is [693:22560](https://www.figma.com/design/FdcEV83HPv44bzLPAQU1hR/Valiify-Dashboard-Component-Library?node-id=693-22560); its summary cards and pagination were replaced. Details in `list-views.md`.
+
 ## General Dashboard Update file (newer pages)
 
 Newer pages live in the General Dashboard Update file, fileKey `yx8suDgWtwEHFLEt0gWix6`. Use that key with `get_screenshot` for these.
@@ -123,6 +127,41 @@ Newer pages live in the General Dashboard Update file, fileKey `yx8suDgWtwEHFLEt
 - [Applicant Details Components](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=297-2) `297:2`
 
 **Notices** (page `2:6`): packets list, packet page, packet builder and their states. Closed applications are not part of Notices.
+
+**Ledgersign / E-Sign** (page `356:33887`, rebuilt Dec 6 2026, pending approval). One Figma Section per build slice; the default screen is first in each, its states to its right. Prototype: https://claude.ai/artifact/WMEdpa2751F7oJq9LP7Bap.
+
+- 1 · Documents list: [Waiting on signers](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=385-1034) `385:1034`, [Sent](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=385-1532) `385:1532`, [Loading](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=385-1905) `385:1905`, [Couldn't load](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=385-2373) `385:2373`
+- 2 · Templates list and template panel: [All templates](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=385-3026) `385:3026`, [Template panel](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=385-3735) `385:3735`, [Archive confirm](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=385-4283) `385:4283`
+- 3 · Product view and sending: [Personal Loan, sending](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=385-5333) `385:5333`, [On demand confirm](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=385-5918) `385:5918`
+- 4 · New template: [One file](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=385-6516) `385:6516`, [Two files, one per file](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=385-6638) `385:6638`
+- 5 · Template builder (the Editor page type): [Build, field selected](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=386-6730) `386:6730`, [Template tab](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=388-7354) `388:7354`, [Review tab](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=388-8035) `388:8035`, [New template, blank](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=388-8606) `388:8606`
+- 6 · Send for signature: [Empty](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=389-8739) `389:8739`, [Filled with preview](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=389-8874) `389:8874`, [Confirm](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=389-9259) `389:9259`, [Couldn't send](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=389-9701) `389:9701`
+- [E-Sign Components](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=380-576) `380:576`
+- **These frames show the older card default.** E-Sign went list first on Dec 17 2026 (viewer for sent documents and templates, signer connection cards, sends to applications or people, in-branch signing). The list-first prototype is the reference until Figma catches up: https://claude.ai/artifact/XHGQZ7Sc5Ao256nWBmCsvz.
+
+**Product Configuration** (page `2:12`): the five product pages (Auto Loan, Unsecured, HELOC, Checking, Share certificate), one Section per product, draft and publish.
+
+**In Branch pages** (concept and in progress, Dec 2026): Auto `2:5`, Unsecured `433:23535`, CC `642:60121` (Offers section `642:60765`, Submitted section `642:61053`, components board `646:25471`), Secured ("In Branch - Secured"). The In Branch pages here are the source of truth; copies in the Component Library file are not. Open the newest of them for any in-branch work; card art and some early frames still carry placeholder auto content.
+
+## Other Figma files (Dec 2026)
+
+- **Credit Card App** (`Z6uDZPyhjVefc1wkgQl6cw`): Dashboard page `489:1889` is the one place for loan editing; Loan editing section `853:2504` (Coverage line, Adjust Loan Offer, Adjust Card Offer, pledged share), components board `877:5678`.
+- **Dashboard - Daisy** (`Dm6rjI59m5TulaDOesJr9l`): the older-style underwriting pages. CC Underwriting Review `9388:135150` (Balance Transfer edit panel pattern), the Daisy tradeline row (the inline row edit to port), Experiments page (Hard Pull prompt `9368:132006`). Reference for patterns only; new frames use the new library.
+- **Nav Sidebar states** (Component Library, Dashboard page, section `2609:122327`): every rail state, built from Nav Sidebar.
+
+## Prototypes that are the reference (not in Figma, or ahead of it)
+
+Open with `read_artifact` by slug. Port their patterns; never copy their CSS into a build.
+
+- **Payment Console** `299aac42-7e7b-47e1-b65e-8fb599860143` (handoff review `08447ef7-379e-4291-a812-8cc03ef52b65`): Payments list with bands, is / is not chips, date range picker, Export, Move money builder, Recurring list and the schedule (Detail) page. Figma (General Dashboard Update page `478:44338`) is far behind it.
+- **Loan review** (concepts, Dec 2026): Review panel `23eab866-83be-4c93-b9ea-b9c832170b64`; Hybrid, Workflow and Workflow calm are sibling artifacts titled "Loan review | …".
+- **Workflow editor** (concept): `ad77ad44-4824-45c2-ac7a-91fbc1cb8d22`.
+- **CRM and marketing** (concept): `76f296f5-199f-452f-9d2e-316a8900d700` (People and Organizations lists, records, account pages, Offers, Campaigns, Automations, Content, Audiences).
+- **Side rail** `26910a24-c65e-43c6-a50a-121f48c3a023`: matches the Figma Nav Sidebar.
+
+## CRM record (prototype, concept, Dec 2026)
+
+Not in Figma yet. The prototype is the reference: https://claude.ai/artifact/Fguy2MToPrXDPUaXKLjs5H (Maria Delgado is the fullest record: Overview, Credit, Finances, Messages, the right panel's Chat, Notes and Lists, and the collapsed rail).
 
 ## Components boards
 

@@ -20,7 +20,7 @@ Valiify's developers and the AI dev agent are experienced in the system, read at
 The valiify-handoff skill has the full rules and the agent rules block that goes in each ticket. In short:
 
 - **No hand-written CSS in the app.** The package styles the components. No `<style>` blocks, component CSS, `:global` rules or inline styles, except a position the script computes.
-- **Layout:** package layout components first. As of 0.9.0 there are none, so the backup is Tailwind layout classes, flagged with `// LAYOUT FALLBACK: <what was missing>` and listed in the agent's summary.
+- **Layout:** package layout components first. As of 0.10.0 there are none, so the backup is Tailwind layout classes, flagged with `// LAYOUT FALLBACK: <what was missing>` and listed in the agent's summary.
 - **Tailwind:** layout, spacing and sizing only, on the theme scale. No color of any kind (so Light and Onyx keep working), no arbitrary values, no overrides on package components.
 - **No DaisyUI.** Each ticket names one or two clean reference pages built on the package. Long term, the DaisyUI plugin goes once old pages are migrated.
 - **Universal vs one-off:** only universal components go in the package; one-offs stay page parts until a second page needs them. Missing universal components are caught during handoff and the package update ships first. If one slips through, the agent builds a flagged one-off.
@@ -37,9 +37,18 @@ When the design needs something the package doesn't have (an Icon Button open st
 1. **A reference prototype file per ticket**, scoped to the change, everything around it marked as an irrelevant stand-in.
 2. **The ticket, inline in chat**, in Nick's plain format, with a line saying the attachment is reference only and its code must not be copied.
 3. **Optionally, a review artifact** of the same page with a "Show components" switch, for people.
+4. **A clean single-file download** of the prototype (fonts and package CSS inlined, light only) when the person asks for one, marked with change and existing scope.
+
+Keep one current prototype per piece of work. Two live copies of the same prototype led to an older one being reviewed as if the work had rolled back; name versions with a bar ("Loan review | Workflow").
+
+## Figma for the ticket
+
+The Figma page is organized by build slice (`figma-build.md` section 8): each ticket links only the frames in its section. The handoff prototype is light mode only, with no theme switch, and opens with the nav collapsed to icons; Onyx is checked separately. Ticket screenshots come from `get_screenshot` with base64 output, attached to the work item; Figma's asset URLs can't be fetched.
 
 ## Before sending
 
 - Run every flow in a headless browser with no console errors.
 - Read the file's top comment as the agent would: is it unmistakable that nothing here is code to copy, and what is in scope?
 - Check the ticket, the file and Figma agree.
+- Keep ticket sets manageable: roughly one ticket per repo, since each one has to be reviewed and moved forward by a person. A 28-ticket set was too many.
+- A change to document keys (prefill or labels) also needs the same change in CustomerDashboard for the Adobe Sign integration; say so in the ticket.

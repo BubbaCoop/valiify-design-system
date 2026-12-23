@@ -11,6 +11,9 @@ Load the Figma plugin skills `figma-use` and `figma-generate-design` before the 
 5. When a part is genuinely new
 6. Things that went wrong before (eSign file, Nov 2026)
 7. Things that went wrong before (Decline and Close dialogs, Dec 2026)
+8. Organizing a page for handoff
+9. Things that went wrong before (E-Sign, Dec 2026)
+10. Things that went wrong before (in-branch, loan editing, nav, Dec 2026)
 
 ## 1. Helpers
 
@@ -51,6 +54,25 @@ async function gap(node, key) { node.setBoundVariable('itemSpacing', await v(key
 async function pad(node, key, sides = ['paddingTop','paddingBottom','paddingLeft','paddingRight']) { const x = await v(key); for (const s of sides) node.setBoundVariable(s, x); }
 async function textStyle(textNode, key) { if (!styles.has(key)) styles.set(key, await figma.importStyleByKeyAsync(key)); await textNode.setTextStyleIdAsync(styles.get(key).id); }
 ```
+
+Text layers inside the most used library components (set them by name; most labels are not component properties):
+
+| Component | Text layers |
+|---|---|
+| Button | `Label` (icons are the `Icon` children; turn on Left Icon / Right Icon first) |
+| Tabs | `Tab text` |
+| Nav Items | `Nav Item Text`, count `41` (turn on Count) |
+| Checkbox | `Label`, inline subtitle `TYPE` |
+| Radio | `Label` (turn off Content for a radio with no label) |
+| Menu Item | `Title`, `Meta`, `Subtitle` |
+| Dropdown Field | `Dropdown Value`, `Label Text` (turn on Label) |
+| Input Field | `Text Input Value`, `Label Text` |
+| Search Field | `Search Field Placeholder` |
+| Chip | `Chip Label`; Type=badge uses `Badge Count` |
+| Text Button | `Text` |
+| Page Breadcrumbs | `Breadcrumb Text`, `Separator` ×2, `Company Name`, `Task ID`, frame `Product · …` |
+
+For a large build (a whole page and its states), keep the helpers in one script and reuse it across calls instead of pasting it every time: store it in a hidden text layer on a temporary frame outside the sections, and at the top of each call run it with `await new (Object.getPrototypeOf(async function(){}).constructor)(textNode.characters)()`, having the script assign its helpers to `globalThis`. Delete the temporary frame before handing over.
 
 Frequently used keys:
 
@@ -104,6 +126,10 @@ Do not guess the shell. Read it from the reference first:
    - right: a **Findings Panel** instance in the right State (default width 360; never a second panel colour)
 3. Screenshot your frame next to the reference and compare before adding content.
 
+**Page Breadcrumbs for a page that is not a record.** The component holds a whole record path. For a top-level page ("E-Sign"), set `Breadcrumb Text` and hide the back icon (`Breadcrumb Icon`), both separators, `Company Name`, `Task ID` and the `Product · …` frame. For a page under another ("Templates / Membership application"), keep the back icon and the first separator and put the second crumb in `Company Name`.
+
+**A page the Nav Sidebar does not list** (E-Sign, Dec 2026): place a Nav Items instance (Active=yes, the page's name and icon) absolutely over the Pinned list and record it as a library gap. With the Rail state, place the matching rail item the same way.
+
 The shell frame itself is a plain frame (not a component). Name it like the reference frames: `<Page> / <State>`.
 
 ## 3. Composing a section
@@ -115,8 +141,9 @@ Page-specific parts already exist for Documents (Document Card in every Kind, in
 ## 4. States, dialogs, toasts and menus
 
 - States: switch the variant (`setProps(i, {State: 'Open'})`), never draw a state by hand. Put each state frame beside the default.
-- Dialogs: a **Modal** instance (Action destructive|positive|neutral) placed over an **Overlay Scrim**, filled with library content (Radio, Checkbox, Input Field, Avatar). The copy says exactly who it runs for, the email address it goes to, and that it shows in the applicant portal; the main button names the result ("Send 2 emails"). Multi-person choices start with nobody ticked and the main button disabled; one person shows no checkbox. KYC / Re-run Dialog and Documents / Confirm Remind are good references. For decision dialogs and lists of chosen items, the Applicant Details / Decline Dialog and Close Dialog in General Dashboard Update are the reference (`reference-frames.md`).
-- Toasts: **Toast** at the top of the screen; a title plus at most one fact line, no actions except Undo for what just happened.
+- Dialogs that hold their own sections and lists cannot go inside a Modal instance. Build them as the Decline and Close dialogs are: a frame with Surface/Paper fill, Stroke/Divider border, corner radius 12, the General Drop Shadow effect style, and the methodology's Dialog layout values; then a head (title in Heading/Section, Close Icon Button, subline in Body/Dense, Content/Secondary), sections with a Body/Dense Strong label and a hairline above, and a footer with a hairline, Cancel as the empty Button and the main Button naming the result. Make the head, section label and fact lines page-board components so no text is loose. Put the dialog over an **Overlay Scrim** sized to the screen, centred. A dialog with a live preview (E-Sign send) is one fixed size with the form column on the left and the preview filling the rest.
+- Dialogs that are a plain confirmation: a **Modal** instance (Action destructive|positive|neutral) placed over an **Overlay Scrim**, filled with library content (Radio, Checkbox, Input Field, Avatar). The copy says exactly who it runs for, the email address it goes to, and that it shows in the applicant portal; the main button names the result ("Send 2 emails"). Multi-person choices start with nobody ticked and the main button disabled; one person shows no checkbox. KYC / Re-run Dialog and Documents / Confirm Remind are good references. For decision dialogs and lists of chosen items, the Applicant Details / Decline Dialog and Close Dialog in General Dashboard Update are the reference (`reference-frames.md`).
+- Toasts: **Toast** at the bottom right of the screen, carrying its status colour; a title plus at most one fact line, no actions except Undo for what just happened.
 - Menus: **Dropdown Menu** containing **Menu Item** rows; a second-level menu starts with a back row. Single choices are radios, multiple are checkboxes.
 - Row actions (Override, Retry, Remove override) appear on hover on the row's right side, using Text Button or Button instances.
 
@@ -156,7 +183,7 @@ Never make a component whose name matches a library component, and never make a 
 - No library attached, so Claude rebuilt "Icon Button", "Data Row", "Tabs", "Header", "Toast" and "Menu Item" as local components. Fix: step 3 of the workflow; stop if the library is not reachable.
 - A 12-variable local collection imitating the tokens. Fix: import the real variables by key.
 - "Every object is a component" read as "wrap every screen in a component". The rule means every object is an **instance** of a library or approved component.
-- Each dialog built as its own one-off component instead of a Modal instance.
+- Each dialog built as its own one-off component instead of a Modal instance. (A dialog with its own sections and lists is built as a frame on the Dialog layout, section 4; a plain confirmation is a Modal instance.)
 - One placeholder icon used for every nav item. Fix: the Lucide icons by key.
 - Menu icons came out heavy and black (Reports build, Nov 2026): the icon was passed to Menu Item's Leading Slot, which replaced the Icon Container wrapper with the raw 2px black Lucide master. The library's own Menu / Document actions has the same fault and should not be copied for its icons. Fix: section 4, Icons.
 - A report was built as gutter sections in the 960 column because that is how the Application page is laid out (Reports build, Nov 2026). The format has to come from the need. Fix: choose the page type first, `page-types.md`; for reports, `canvas-surfaces.md`.
@@ -174,3 +201,36 @@ Never make a component whose name matches a library component, and never make a 
 - The audit failed on frames named "Header" and on an unbound board fill. Name hand-made frames for their job ("Dialog head"), and bind board and frame fills to Surface/Paper.
 - The person had added a duplicate frame and deleted another. Leave frames the person made; place new frames after them and ask before deleting anything.
 - Known library faults (critical Button icons, disabled critical Button, Toast Simple, private _Menu Header) are listed in `dashboard-library.md`, Known library issues, with workarounds.
+
+## 8. Organizing a page for handoff
+
+A page goes to development one slice at a time, so its Figma page is laid out that way.
+
+- One Figma **Section** per build slice, named in order and by what it delivers ("1 · Documents list", "5 · Template builder"). A slice is what one ticket builds.
+- Inside a section, the default screen comes first and its states sit to its right, in the order a person meets them (default, selected, confirm, failure).
+- The page's components board sits in its own section to the right of all the screens.
+- Screens keep their full names ("E-Sign / Send for signature · Couldn't send") so a ticket can link exactly the frames in scope.
+- When the person says the old designs are saved elsewhere, clear them before building; otherwise build next to them and ask before deleting.
+
+## 9. Things that went wrong before (E-Sign, Dec 2026)
+
+- About 220 loose text layers failed the audit: list heads, panel heads, section titles, fact rows and dialog parts had been built as frames with text. They all had to become page-board components afterwards. Make any composed piece with text a component from the start, and use the library Data Row for label and value facts.
+- Merging look-alike variants with `swapComponent` dropped the text and state overrides on the swapped instances (repeated names, wrong markers, a disabled choice that turned enabled). After any swap, set the texts and nested variant props again, then screenshot.
+- Grouping instances by structure split one component into many variants because the root layers had different names. Ignore the root layer's name when comparing structure.
+- Empty auto-layout frames used as spacers come out 100 tall and push layouts apart. `resize(1, 1)` them before setting FILL.
+- The last row of a bordered list kept its bottom hairline and doubled the border. Set the last row's bottom stroke to 0.
+- An Icon Container at 24x24 showed the raw 2px stroke. Use 20x20 or smaller.
+- Frames named "Divider" and "Alert" failed the audit as copies of library parts. Name hand-made frames for their job ("Rule", "Send error").
+- Dialogs were first built with the page title style and 28 padding from an older component; the methodology's Dialog layout (18 title, 24 top and bottom) wins.
+
+## 10. Things that went wrong before (in-branch, loan editing, nav, Dec 2026)
+
+- Icons came out heavy and dark again and again. Keep every icon inside its container; where a custom icon is unavoidable, scale the Lucide stroke to the icon size (not the 2px master) and use a grey icon token.
+- New frames used sizes, text styles and button styles no other screen in the file used. Before building, read the sizes and styles of the file's existing screens and match them.
+- Large single `use_figma` calls failed partway and left half-built nodes. Build in smaller calls, make each call check for what already exists (idempotent), and check a node's children after a call before retrying.
+- Removing a template's body children before cloning it collapsed its inputs. Clone the template onto the page first, then edit; set Text input vertical sizing back to HUG afterwards.
+- The Tooltip has no Subtext toggle; hide the Subtext text and its divider on the instance. Make it hug its text when it is a short list.
+- Frames repurposed from another product (auto frames reused for credit card) kept the old content in places. Read every text layer in a repurposed frame before calling it done.
+- Containers built side by side had different widths, radii and fills. Matching containers use paper fill, a 1px Stroke/Line border, and the same width and radius.
+- A requested edit to a library component was claimed but not visible ("did you actually add a hover state?"). Screenshot the changed component and its instances after every edit, and publish the library before expecting other files to pick it up.
+- To screenshot part of a frame, append a temporary slice to it, call `screenshot({scale})` and remove the slice.

@@ -52,6 +52,9 @@ Then pick the type whose need matches. Match on the need, not on which page was 
 | Browse and manage a set of things | Objects that stand on their own | Collection |
 | See what happened and when | Events in order | Timeline |
 | Compose, compare and share data | Elements they chose | Report canvas |
+| Build a reusable thing by placing parts on it | Pages and the parts placed on them | Editor |
+| See and act on everything about one member or organization | One person or business and all their relationships | Record |
+| Follow and manage one object over its life | One schedule, account or loan and its history | Detail |
 | Enter or configure something | Fields to fill | Form |
 
 A page can borrow a small piece from another type (a table inside a review page, a short form inside a dialog). The type is about the page as a whole.
@@ -66,13 +69,15 @@ Each entry says the need, the format that follows from it, and how settled it is
 - **Pages:** Application, KYC, Rules.
 - **Format:** the methodology's Content column and Sections and rows rules. Gutter titles, a 960 column, sections that collapse to summary lines, one fixed status column, edits a section at a time with a reason, the Findings panel on the right as the one place for what blocks approval.
 - **Unit:** a row that reads on its own.
+- **Not for loan underwriting:** the gutter-section format was rejected for the loan Underwriting tab (Dec 11 2026). Loan review emphasizes what to evaluate (terms, policy against limits, income, debts, collateral) shown visually, with everything editable; see Loan review in the methodology's Page by page. Treat it as a concept until a direction is chosen.
 
 ### Collection · approved
 
 - **Need:** browse and manage a set of things that each stand alone.
-- **Pages:** Documents.
+- **Pages:** the Documents tab of an application.
 - **Format:** a grid of cards grouped in sections, one collapsed line for what is archived, add and request through one dialog.
 - **Unit:** a card.
+- **Not E-Sign any more:** E-Sign was a collection variant until Dec 17 2026; it is now a List with a section rail (see List). Its card view remains as a switch, and cards there stay one size.
 
 ### Timeline · approved
 
@@ -88,12 +93,51 @@ Each entry says the need, the format that follows from it, and how settled it is
 - **Format:** a 12-column grid of resizable elements across the full sheet, with view, edit and run modes. No gutter, no 960 column. Full detail in `canvas-surfaces.md`.
 - **Unit:** an element (number, bar, line, donut, table).
 
-### List · starting point
+### List · approved in prototype · Dec 7 2026
 
-- **Need:** find one record among many and open it.
-- **Pages:** the application list, the reports list, queues.
-- **Format to start from:** a full-width table or list of rows with hover and a row menu, columns that line up, status as shapes in their own column, search and filters above only if the list is long enough to need them, and a single main action in the header. Follow the library's Application List frame ([693:22560](https://www.figma.com/design/FdcEV83HPv44bzLPAQU1hR/Valiify-Dashboard-Component-Library?node-id=693-22560)): summary cards, search and filter, full-width rows, pagination, sort. Status is a chip; a secondary state (unpublished changes) is an amber dot with its words on hover. Row actions sit in the row's ellipsis menu. When people need different columns, let them choose and save the set to their account, with horizontal scroll when there are many. When a row needs more detail, open a panel to the right; do not expand rows inside a grid. The product list and the Notices lists (Dec 2026) are the most recent examples.
-- **Unit:** a row that opens something.
+- **Need:** find the records that need work among many, see how much is left on each, and open one.
+- **Pages:** the application list and its queues; follow it for the reports, product, notices, payments, E-Sign, CRM People and Organizations, and marketing lists, taking only what each list needs.
+- **Section rail variant (E-Sign, Dec 17 2026):** when an area holds two kinds of thing with saved views and a product filter, a left section rail sits beside the list: a segment switching the areas (Documents | Templates), views with counts, Products as a filter, Archived pinned to the bottom. The toolbar is search and Filter on the left and Display on the right, with no title or count above it. A list is the default with cards as a switch. Selecting an item opens a viewer (content left, details right), not a side panel.
+- **Section tabs variant (Payment Console):** a managerial area with a few distinct lists puts them as section tabs on the header row, not as chip tabs under it.
+- **Format:** queues as chip tabs on the left of the header and a Views dropdown on the right beside the main action; a toolbar with search, Filter and filter chips on the left and Display and Quick filters on the right; one-line rows with no dividers (work state, ID, product, name; tags, findings, assignee, date on the right); grouping and columns as Display settings; scroll to load. Full detail in `list-views.md`.
+- **Unit:** a row that opens a record.
+- **Different from Data review because:** the person scans many records for work, not one record for detail.
+- **Parts:** library Tabs (chip), Filter Segments, Dropdown Menu and Menu Item, menu search, Tag (label with group dots), Severity Marker, Avatar, Switch, Dropdown Field, Toast. Package gaps listed in `list-views.md`.
+- **Reference:** the prototype https://claude.ai/artifact/1d676LrpSCRegkEXZsaAvj. The library's Application List frame ([693:22560](https://www.figma.com/design/FdcEV83HPv44bzLPAQU1hR/Valiify-Dashboard-Component-Library?node-id=693-22560)) is the older starting point: its summary cards and pagination were replaced.
+
+### Editor · concept · Dec 2026
+
+- **Need:** build something reusable (a template) by placing parts on it, then check it is ready before it is used.
+- **Pages:** the E-Sign template builder. Likely also the Notices packet builder, CMS builder and any document or layout editor.
+- **Format:** the nav as the icon rail. A mode rail at the far left (Template | Build | Review), with a badge counting what blocks use. One left panel per mode: Template holds the settings of the whole thing (name, where it is used, its documents, order), Build holds who and what gets placed (signers first, then the parts for the selected signer, then fill from data), Review lists what blocks use and every placed part by page. The canvas in the middle with a bar for Edit / Preview / Try it, page and zoom. A right inspector for the selection, laid out like Figma's: grouped sections, short prefix labels, two-column grids, a help icon where a setting is not obvious. With nothing selected the inspector shows what blocks use and quick actions, never an empty panel. The top bar: back and breadcrumbs on the left; what blocks use, save state, undo, more and Save on the right.
+- **Unit:** a placed part (a field).
+- **Different from Form because:** the person arranges parts on a page they can see, not fields in a column; the same settings are reached by selecting a part.
+- **Parts:** E-Sign / Builder Rail, Section Title, Signer Row, Placed Field, Document Page, Stage Bar, Builder Actions, Panel Head (board `380:576`, pending approval).
+- **Reference frames:** section 5 of the Ledgersign page in `reference-frames.md`.
+- **Node canvas variant (workflow editor, concept, Dec 2026):** when what is being built is a set of connected things (statuses and the moves between them), the canvas holds cards joined by lines on a dot grid, with zoom, Fit and Tidy. Drag cards to arrange, drag from a card's edge to connect, double-click to add. Selecting a card fades what isn't connected to it. The inspector edits the selected card or line; with nothing selected it shows what needs fixing and unpublished changes. A Table view of the same thing is one switch away and opens the same inspector. Test (a sandbox) and Publish sit top right. Prototype: https://claude.ai/artifact/ad77ad44-4824-45c2-ac7a-91fbc1cb8d22.
+
+### Record · concept · Dec 2026
+
+- **Need:** see everything about one person or organization (identity, relationships, accounts, applications, credit, finances, messages) and act on it: open an application, send an offer, reach out.
+- **Pages:** the CRM person and organization records (People, Organizations). Likely also account pages reached from a record.
+- **Format:** the shell, then three columns.
+  - **Left identity panel:** avatar and name with the status tag on the same line, member number, the Core sync line, a field search, Connections as cards, then field sections (Personal, Contact, Residence, Identification, Employment) as label and value lines. Every element sits on the same left and right edges as the search field. Sections share one rhythm: about 10 from the header to the content and about 16 from the content to the divider.
+  - **Centre:** chip tabs Overview, Credit, Finances, Messages, Documents, Activity. History lives in Activity, never a tab of its own. Offers are rows on Overview with the accounts and applications, not a tab.
+  - **Right panel:** Chat, Notes and Lists tabs. It collapses with the panel-right button at the end of its tab row (the Application page pattern) to a slim rail on the right edge holding Expand panel and one icon per tab, with the unread count on Chat. It never disappears completely.
+- **Unit:** a one-line row on a grid shared by every row on the tab (applications, accounts, offers and closed items use the same column positions).
+- **Different from Data review because:** the person looks across many things one member has, not down one application to judge it. There is no gutter and no Findings panel.
+- **Parts:** library Tabs (chip), Tag, Avatar, Icon Button, Dropdown Menu, Toast, the Application page assignee pill and Assign menu, the Payment Console grouped bands, the Documents preview dialog. Prototype only, not in Figma yet.
+- **Reference:** the CRM prototype https://claude.ai/artifact/Fguy2MToPrXDPUaXKLjs5H. Tab-by-tab rules are under CRM record in the methodology's Page by page.
+
+### Detail · concept · Dec 2026
+
+- **Need:** follow one object that lives over time (a recurring payment schedule, a loan or deposit account) and act on it: change the payment method, skip a payment, fund it, adjust it within limits.
+- **Pages:** the Payment Console recurring schedule page; the CRM account page (loans and deposits). The CRM Credit tab borrows its order.
+- **Format:** a full page reached from a list or a record, with breadcrumbs back to it and the object's name and status in the header; the link to the original application sits near the top with the name. Everything high level comes first: the summary and breakdown of the object (balance, payment, frequency taken from the loan itself), then a collapsible chart of its life over time (balance over time, the effect of a missed payment, a "Try a change" calculator), collapsed by default. Then its full history as one long list that just keeps going (runs, payments, tradelines), grouped by band. Actions are in the header and on the rows; consequential ones open dialogs ported from Move money.
+- **Unit:** the object's own summary, then a one-line history row.
+- **Different from Record because:** it is one thing the member has, not the member; there is no identity panel or Chat.
+- **Parts:** library Page Breadcrumbs, Tabs, Data Row, Severity Marker, Dropdown Menu, Toast; the Payment Console bands. Prototype only.
+- **Reference:** Payment Console prototype (Recurring, a schedule). Every account always has activity and documents from its opening, so those never show empty.
 
 ### Form · starting point
 
@@ -102,12 +146,13 @@ Each entry says the need, the format that follows from it, and how settled it is
 - **Format to start from:** fields, not rows. One column sized for reading and typing, labels above the fields, fields grouped by what the person is deciding, with a short heading per group. Use the field components (Input Field, Dropdown Field, Radio, Checkbox, Switch, Text Area, Recipient Input). Single choices are radios, multiple are checkboxes, a choice that changes the form is a segment. Required fields block the main action until they are filled, instead of showing errors; a red inline error under a field was rejected (product page, Dec 2026). A field that only applies to one choice appears when that choice is made. Lists the person builds (scoring, checklist, documents) use the chosen-items pattern in `methodology.md`, with required or optional set per item and reordering that does not rely on drag alone. The actions sit at the end and the main one names the result. A long form gets steps or an index of its groups, so the person always knows where they are and what is left.
 - **Not part of a form:** summary lines, a status column, the Findings panel, Data Rows standing in for fields.
 - **Most recent example:** the product configuration prototype (approved Dec 3 2026, https://claude.ai/artifact/6iFH1iREycPhFN6NMuj6Mi): one page per product type; header, tabs and content on one left edge.
+- **In-branch application (Dec 2026):** one single form for the whole application, typed in full with the applicant present, the primary applicant included automatically and a co-signer (loans) or joint owner (deposits) added with one action; then review, offers and signing. It doesn't copy the review page's UI to match. Product pop-ups ask only what changes the form (purchase or refinance, the reason for an unsecured loan). Frames: the In Branch pages of General Dashboard Update.
 - **Known rule that already exists:** when a reviewer edits applicant data inside a review page, the section becomes a form using the applicant field types and asks for a reason.
 - **Unit:** a field.
 
 ### Not defined yet
 
-Settings and user management, the business profile, the CMS builder and anything else without an entry here. Use section 4.
+Settings and user management, the business profile, the CMS builder and anything else without an entry here. Use section 4. The marketing pages (offers, campaigns, automations, content, audiences) are concepts built as Lists with one small visual per row and Detail-like pages with a Results section; treat them as concepts until approved.
 
 ## 4. When no type fits
 

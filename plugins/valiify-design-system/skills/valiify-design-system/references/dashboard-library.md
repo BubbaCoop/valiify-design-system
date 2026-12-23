@@ -16,7 +16,7 @@ Library and import notes · Components by section: 01 Foundations (markers, tags
 
 ## Package
 
-The code side is `@valiify/dashboard-ui` (class prefix `vd-`, theme attribute `data-theme="onyx"`). Version when this file was last checked: **0.9.0 (Dec 3 2026)**. Before prototyping or handing off, check the current version with `npm view @valiify/dashboard-ui version` and read the newest **Breaking** and **Deprecated** notes in its `CHANGELOG.md`. The authoritative list of classes is the package's `class-manifest.json` (exported as `@valiify/dashboard-ui/manifest`); if a class in this file is not in the manifest, the manifest wins. `dist/dashboard-ui.css` carries no preflight, so a standalone prototype also loads `src/reset.css`.
+The code side is `@valiify/dashboard-ui` (class prefix `vd-`, theme attribute `data-theme="onyx"`). Version when this file was last checked: **0.10.0 (Dec 6 2026)**. Before prototyping or handing off, check the current version with `npm view @valiify/dashboard-ui version` and read the newest **Breaking** and **Deprecated** notes in its `CHANGELOG.md`. The authoritative list of classes is the package's `class-manifest.json` (exported as `@valiify/dashboard-ui/manifest`); if a class in this file is not in the manifest, the manifest wins. `dist/dashboard-ui.css` carries no preflight, so a standalone prototype also loads `src/reset.css`.
 
 ## Known library issues (Dec 2026)
 
@@ -30,6 +30,30 @@ Work around these and say so in the handoff; do not copy them into new component
 | _Menu Header is private and cannot be imported by key | Use a label with the library text style for menu group labels in Figma; in code use `.vd-dropdown-menu-header` |
 | The package greys a checked checkbox's label (`.vd-checkbox`) | Do not override it on a page; raise it as a package fix if Figma shows normal text |
 | Menu / Document actions passes icons through the Leading Slot (heavy black icons) | See figma-build.md section 4; do not copy its icons |
+| Nav Sidebar has no item for E-Sign (or any page added since) | Place a Nav Items instance (Active=yes, the page's icon and name) absolutely over the Pinned list, as the Ledgersign frames do, and list it as a library gap |
+| Icon Container 24x24 leaves the Lucide master's 2px black stroke (the audit flags it as a raw icon) | Use 20x20 or smaller |
+| Checkbox Subtitle is an inline mono tag beside the label, not a second line; the label wraps letter by letter at the default width | Set the instance to HUG and its Label to WIDTH_AND_HEIGHT; for a two-line row use a page-board row (E-Sign / Packet Row) |
+| Chip Type=badge names its text layer "Badge Count"; the other types use "Chip Label" | Set text by the right layer name |
+| Button labels are not component properties | Set the "Label" text layer |
+| Tooltip has no Subtext toggle | Hide the Subtext text and its divider layers on the instance |
+| Lucide icons placed outside a container keep the 2px black master stroke | Keep them inside Icon Container or Icon Button; if a size forces a custom icon, scale the stroke to the icon size and use a grey icon token, never primary or black |
+| Document Card footers misaligned across a row (fixed Dec 9 2026 in the set: the Push spacer fills, titles cap at two lines, result text truncates to one) | Reset fixed heights on older instances to hug so they pick up the fix |
+| The package's collapsed Nav Sidebar draws a right-edge stroke | Remove it in every prototype and frame |
+
+### Added since the manifest (Dec 2026)
+
+Library components and nodes made after the key manifest. Find them by name with `search_design_system` scoped to the library key, then import by the key it returns.
+
+| Component | Where | Use |
+| --- | --- | --- |
+| Menu / Assign | `2038:33853` | The header Assign menu: Unassigned, current assignee with a check, Team with roles |
+| Search / Dialog | `2627:132648` | The universal search pop-up |
+| Menu / Account | `2411:115468` | The user menu with the Theme rows |
+| Activity / Fit Axis | near `1857:119856` | The Fit zoom axis, Span variants for hours, days, weeks, months |
+| Nav Sidebar states | section `2609:122327` (Dashboard page) | Every rail state, built from Nav Sidebar |
+| In-branch / Hard Pull Card | General Dashboard Update, In Branch pages | Ready, Authorized, Complete |
+| In Branch - CC components | General Dashboard Update board `646:25471` | Card Offer, Card Design, Balance Transfer, Card Custom Offer, No Offer, Card Confirmation (pending approval) |
+| Loan editing components | Credit Card App board `877:5678` (file `Z6uDZPyhjVefc1wkgQl6cw`) | Coverage line, Adjust Loan Offer and Adjust Card Offer panels, pledged share line (pending approval) |
 
 ## How to import
 
@@ -143,7 +167,7 @@ Text and boolean properties have a `#id` suffix on the instance (`Label#1234:5`)
 | [Menu / Assign](https://www.figma.com/design/FdcEV83HPv44bzLPAQU1hR/Valiify-Dashboard-Component-Library?node-id=2038-33853) | set | `8d9598ded3b914537c68ff2d9e897024fb5cb3d5` | Assignee picker with search (recipe). | State: Default|Filtered | NOT IN PACKAGE (recipe) |
 | [Menu / Account](https://www.figma.com/design/FdcEV83HPv44bzLPAQU1hR/Valiify-Dashboard-Component-Library?node-id=2038-34225) | c | `5ecb58a254276f5e76b1a4d572b4a51dfbec4381` | Account menu (recipe). |  | NOT IN PACKAGE (recipe) |
 | [Tooltip](https://www.figma.com/design/FdcEV83HPv44bzLPAQU1hR/Valiify-Dashboard-Component-Library?node-id=880-31125) | c | `429fa5a483ae48ad35e436aeea4778a083764c55` | Dark tooltip (dark in Onyx too). | Title; Content; Subtext | .vd-tooltip |
-| [Toast](https://www.figma.com/design/FdcEV83HPv44bzLPAQU1hR/Valiify-Dashboard-Component-Library?node-id=880-31121) | set | `71db4267721b393f05907ea82aec073cb2554ddf` | All toasts. Top of the screen, ~6 s, pause on hover, Undo when reversible. | Type: success|error|info; Style: Full|Simple | .vd-toast |
+| [Toast](https://www.figma.com/design/FdcEV83HPv44bzLPAQU1hR/Valiify-Dashboard-Component-Library?node-id=880-31121) | set | `71db4267721b393f05907ea82aec073cb2554ddf` | All toasts. Bottom right, ~6 s, pause on hover, Undo when reversible. | Type: success|error|info; Style: Full|Simple | .vd-toast |
 | [Alert](https://www.figma.com/design/FdcEV83HPv44bzLPAQU1hR/Valiify-Dashboard-Component-Library?node-id=880-31080) | set | `ed95cde7aab3671901769997664e118add4ce1f6` | Banner. Rarely right on review pages: the methodology rejects inline alerts next to markers. | Type: critical|warning|success|info|neutral; Title; Content; Dismiss; Action Button | .vd-alert |
 | [Modal](https://www.figma.com/design/FdcEV83HPv44bzLPAQU1hR/Valiify-Dashboard-Component-Library?node-id=908-1580) | set | `08d3fcee25e8b3e4b37b2a4f1b91c77148efcf07` | EVERY dialog starts from this. Say who, where and what happens; main button names the result. Lay it out by the methodology's Dialog layout: the package's title size, padding, gaps and lg buttons are a known gap. | Action: destructive|positive|neutral; Leading Icon; Context window | .vd-modal |
 | [Overlay Scrim](https://www.figma.com/design/FdcEV83HPv44bzLPAQU1hR/Valiify-Dashboard-Component-Library?node-id=2038-33062) | c | `e9e901dfb454afd03c4d36a8fce9c4aa710fbd94` | Backdrop behind a modal or peeking nav. |  | .vd-overlay-scrim |
@@ -275,6 +299,45 @@ Newer pages are designed in the General Dashboard Update file (`yx8suDgWtwEHFLEt
 | [Applicant Details / Reason Picker](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=309-1947) | set | `309:1947` | Searchable grouped checkbox menu under "Add a reason". | Type: Decline, Close | `.vd-dropdown-menu` with `.vd-dropdown-menu-search`, `.vd-dropdown-menu-header`, `.vd-menu-item` (menuitemcheckbox) |
 | [Applicant Details / Reason Row](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=297-176) | set | `297:176` | One chosen item in the bordered list: faint drag handle, label, ×. The pattern for any list of chosen items. | Kind: Reason, Other (adds a text field); State: rest, hover; Divider | page CSS, `.vd-icon-button-inline`, `.vd-input-field` |
 | [Applicant Details / Information Row](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=297-221) | set | `297:221` | A recorded fact (green check and source) or a checkbox row with a detail line. | Kind: Recorded, Unchecked, Checked | `.vd-checkbox` |
+
+### Ledgersign / E-Sign (board [380:576](https://www.figma.com/design/yx8suDgWtwEHFLEt0gWix6/General-Dashboard-Update?node-id=380-576), page `356:33887`) · pending approval, Dec 2026
+
+Built from library instances and tokens for the E-Sign area (documents out for signature, templates, the template builder, sending). None are in the package; the prototype's classes are reference only. Reuse them for E-Sign work only until approved.
+
+| Component | type | node | Use | Variants |
+|---|---|---|---|---|
+| E-Sign / Area Nav | set | `380:952` | Left list for the area: Documents and Templates switch, saved views with counts, Products filter, Archived at the bottom | View: Waiting on signers, All templates, Personal Loan |
+| E-Sign / Packet Card | set | `381:858` | A packet out for signature: document, signer and date, one segment per signer, who signs next, Remind | Progress |
+| E-Sign / Template Card | set | `381:1169` | A template: name, products, how it sends, how many are out | Sending: Auto, On demand, Needs setup; Out; Selected |
+| E-Sign / Add Template Card | c | `381:1170` | Last card in a product view | |
+| E-Sign / List Head | c | `390:11302` | Title, count, search, Filter, Cards/Table switch above a list | |
+| E-Sign / Load Error | c | `390:11905` | A list that couldn't load, with Retry | |
+| E-Sign / Panel Head | set | `391:13424` | Top of a right panel: name, facts, actions | Template, Template in product, Field, Builder |
+| E-Sign / Activity Row | set | `391:13819` | A packet sent from a template: marker, who, application number, where it stands | Out, Completed |
+| E-Sign / Product Row | set | `391:13892` | A product the template goes out with and how it sends | Summary, Editable |
+| E-Sign / Builder Rail | set | `383:991` | Template / Build / Review mode switch; badge counts what blocks sending | Active |
+| E-Sign / Builder Actions | c | `391:13087` | Builder top right: what blocks sending, save state, undo, more, Save template | |
+| E-Sign / Section Title | set | `391:13256` | Builder panel section title | Help and meta, Signer, Help, Plain, Meta, With action |
+| E-Sign / Signer Row | set | `383:1058` | Signer in the builder list: handle, order, role, Optional | Signer 1 to 3; State |
+| E-Sign / Placed Field | set | `383:1108` | A field on a page, coloured by signer | Signer; State; Value: Empty, Filled |
+| E-Sign / Document Page | set | `384:1258` | A page of a template document | Build, Filled, Blank |
+| E-Sign / Document Label | set | `390:12278` | Name and page count above a document on the canvas | Builder, Preview |
+| E-Sign / Document Row | c | `391:14049` | A document in the template, with its condition | |
+| E-Sign / Page Group Head | c | `391:14175` | A page in Review with its field count | |
+| E-Sign / Stage Bar | c | `390:12055` | Canvas bar: Edit / Preview / Try it, page, zoom | |
+| E-Sign / Send Signer | set | `383:1077` | A signer in the send dialog: order, name, role, email | Signer 1 to 3 |
+| E-Sign / Packet Row | set | `383:1151` | A document in the packet being sent | Included, Applies, Doesn't apply |
+| E-Sign / Preview Bar | c | `390:11953` | Top of the live preview: source, pages, zoom, Fit width | |
+| E-Sign / Empty Preview | c | `390:11935` | Preview before an application and document are chosen | |
+| E-Sign / Waiting Note | c | `390:11927` | A send dialog section waiting on an earlier choice | |
+| E-Sign / File Row | c | `383:1152` | A PDF chosen in New template | |
+| E-Sign / Drop Zone | set | `383:1189` | Where PDFs are added | Rest, Drag |
+| E-Sign / Choice Row | set | `391:13964` | A radio choice with a fact line, in a bordered list | Selected, Unselected, Disabled |
+| E-Sign / Dialog Head | set | `391:13617` | Dialog title, close, and the record it is for | With subtitle, Title only, Wide |
+| E-Sign / Dialog Section Head | set | `391:13720` | Section label inside a dialog, optional fact on the right | With meta, Plain |
+| E-Sign / Text Line | set | `391:14700` | One fact line in a dialog or panel | Body, Caption |
+
+Likely universal (raise for the library and package if a second page needs them): List Head, Load Error, Panel Head, Dialog Head, Dialog Section Head, Text Line, Choice Row, Drop Zone, File Row.
 
 ## Text styles
 
